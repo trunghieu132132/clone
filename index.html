@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Thiệp cưới online | Bách Hợp &amp; Hải Anh</title>
+<meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày đặc biệt của chúng mình." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="page">
+  <div class="stage" id="stage">
+    <div class="card" id="card" aria-label="Thiệp cưới Bách Hợp và Hải Anh">
+      <div class="card-nodes" id="nodes"></div>
+    </div>
+
+    <div id="guestbook-live-comments" aria-hidden="true"></div>
+
+    <div class="card-layer">
+      <div class="auto-scroll">
+        <button type="button" class="auto-scroll__resume" id="autoScrollResume" aria-label="Tiếp tục tự động cuộn" title="Tiếp tục tự động cuộn">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9L10.5 6z" fill="currentColor"></path></svg>
+        </button>
+      </div>
+
+      <button type="button" class="sound" id="sound" aria-label="Phát nhạc nền">
+        <span class="no-1 paused"></span><span class="no-2 paused"></span><span class="no-3 paused"></span><span class="no-4 paused"></span>
+      </button>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <div class="toolbar-left">
+        <button type="button" class="tb-msg" data-open="guestbook">
+          <span>Gửi lời chúc...</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5.5C4 4.67157 4.67157 4 5.5 4H18.5C19.3284 4 20 4.67157 20 5.5V14.5C20 15.3284 19.3284 16 18.5 16H8.41421L5.70711 18.7071C5.42189 18.9923 4.94772 18.7893 4.94772 18.3787V16H5.5C4.67157 16 4 15.3284 4 14.5V5.5Z" stroke="white" stroke-width="1.5"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" class="tb-btn tb-gift" aria-label="Số tài khoản" data-open="gift">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10.5H20V19.5C20 20.3284 19.3284 21 18.5 21H5.5C4.67157 21 4 20.3284 4 19.5V10.5Z" stroke="white" stroke-width="1.5"></path>
+            <path d="M12 10.5V21M4 10.5H20M12 10.5C12 10.5 10.5 10.5 9 9C7.5 7.5 8 5.5 10 5.5C12 5.5 12 10.5 12 10.5ZM12 10.5C12 10.5 13.5 10.5 15 9C16.5 7.5 16 5.5 14 5.5C12 5.5 12 10.5 12 10.5Z" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M4 7.5H20V10.5H4V7.5Z" stroke="white" stroke-width="1.5"></path>
+          </svg>
+        </button>
+        <button type="button" class="tb-btn tb-rsvp" aria-label="Xác nhận tham dự" data-open="rsvp">
+          <img alt="" width="20" height="20" src="assets/img/i-rsvp.svg" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="sound" id="sound" aria-label="Phát nhạc nền">
+      <span class="no-1 paused"></span><span class="no-2 paused"></span><span class="no-3 paused"></span><span class="no-4 paused"></span>
+    </button>
+  </div>
+
+  <div class="side-qr" id="sideQr">
+    <button type="button" class="side-qr-close" id="sideQrClose" aria-label="Thu nhỏ">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+    </button>
+    <div class="side-qr-content">
+      <div class="side-qr-img" id="sideQrImg"></div>
+      <p>Quét mã QR để xem trên điện thoại</p>
+    </div>
+  </div>
+
+  <button type="button" class="side-qr-mini" id="sideQrMini" aria-label="Mở mã QR">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h6"></path>
+    </svg>
+  </button>
+</div>
+
+<div class="opening" id="opening">
+  <div class="door door-left"><span class="door-texture"></span></div>
+  <div class="door door-right"><span class="door-texture"></span><img class="seal" src="assets/img/seal12.png" alt="" /></div>
+</div>
+
+<div class="modal-layer" id="modalLayer" hidden>
+  <div class="modal-backdrop" data-close></div>
+
+  <section class="modal" id="modalGuestbook" role="dialog" aria-modal="true" aria-label="Viết lưu bút" hidden>
+    <div class="modal-inner">
+      <div class="modal-head">
+        <span></span>
+        <h2>Viết lưu bút</h2>
+        <button type="button" class="modal-close" data-close aria-label="Đóng">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1L11 11M11 1L1 11" stroke="#1D1D1D" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label><span class="req">*</span> Họ tên</label>
+        <input type="text" maxlength="30" placeholder="Nhập họ tên" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label><span class="req">*</span> Nội dung</label>
+        <textarea maxlength="500" placeholder="Nhập nội dung (tối đa 500 ký tự)"></textarea>
+      </div>
+      <div class="modal-submit"><button type="button" class="submit" disabled>Hoàn tất</button></div>
+    </div>
+  </section>
+
+  <section class="modal" id="modalRsvp" role="dialog" aria-modal="true" aria-label="Xác nhận tham dự" hidden>
+    <div class="modal-inner">
+      <div class="modal-head">
+        <span></span>
+        <h2>Xác nhận tham dự</h2>
+        <button type="button" class="modal-close" data-close aria-label="Đóng">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1L11 11M11 1L1 11" stroke="#1D1D1D" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Rất mong quý khách cho biết trước ý định tham dự để chúng tôi chuẩn bị lễ cưới được thuận lợi.</p>
+      <div class="toggle-group">
+        <button type="button" class="toggle-btn" data-attend="yes">
+          <span class="toggle-left">
+            <span class="toggle-icon">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M20.7064 2.33496C22.3837 2.3344 23.6313 3.88575 23.271 5.52393L21.4971 13.5886C21.3733 14.151 21.1057 14.6511 20.7389 15.0549L20.7394 15.0555L20.7571 15.1432L22.0269 23.65L22.036 23.7394C22.0567 24.1823 21.7388 24.5777 21.2909 24.6446C20.8428 24.7115 20.4234 24.4261 20.3139 23.9963L20.2962 23.9086L19.1182 16.0165C18.8751 16.0753 18.6224 16.1077 18.3634 16.1077H16.9785L16.009 24.8896C15.9557 25.3697 15.523 25.7162 15.0428 25.6632C14.5626 25.61 14.2162 25.1772 14.2692 24.697L15.2183 16.1077H8.43302L6.90861 24.942C6.82638 25.4181 6.37356 25.7378 5.89746 25.6558C5.42137 25.5736 5.10169 25.1207 5.18368 24.6446L6.65739 16.1077H5.74536C5.26222 16.1077 4.87054 15.7158 4.87036 15.2327C4.87036 14.7494 5.26211 14.3577 5.74536 14.3577H9.33993L11.4312 4.85628C11.7548 3.38567 13.0574 2.33777 14.5632 2.33724L20.7064 2.33496ZM14.5637 4.08724C13.8793 4.0875 13.2872 4.56381 13.1401 5.23226L11.1321 14.3577H18.3634C19.048 14.3577 19.6409 13.8812 19.7881 13.2126L21.562 5.14795C21.682 4.60193 21.266 4.08477 20.707 4.08496L14.5637 4.08724Z" fill="currentColor"></path></svg>
+            </span>
+            <span>Tham dự được</span>
+          </span>
+          <span class="radio"></span>
+        </button>
+        <button type="button" class="toggle-btn" data-attend="no">
+          <span class="toggle-left">
+            <span class="toggle-icon">
+              <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.6645 2.66834C25.5815 2.66769 27.0072 4.44066 26.5955 6.31287L24.5681 15.5297C24.4267 16.1724 24.1212 16.7443 23.7021 17.2057C23.7105 17.2385 23.7178 17.2724 23.7229 17.3066L25.1736 27.0284C25.2551 27.5746 24.8786 28.0835 24.3324 28.1651C23.7863 28.2466 23.2773 27.8701 23.1957 27.3239L21.8494 18.3044C21.5716 18.3716 21.2827 18.4086 20.9867 18.4086H19.4041L18.296 28.445C18.2352 28.9938 17.7406 29.3897 17.1918 29.3291C16.643 29.2684 16.2471 28.7738 16.3077 28.225L17.3089 18.4086H13.7307L12.6242 28.3819C12.5694 28.93 12.0789 29.3322 11.5308 29.2773C10.9827 29.2224 10.5806 28.732 10.6355 28.1839L11.7163 18.4086H10.6741C10.1219 18.4086 9.67422 17.9607 9.67402 17.4086C9.67402 16.8563 10.1217 16.4086 10.674 16.4086H11.9639L12.9829 6.51939C13.1735 4.74428 14.6548 3.38775 16.4395 3.38727L23.6645 2.66834Z" fill="currentColor"></path></svg>
+            </span>
+            <span>Không thể tham dự</span>
+          </span>
+          <span class="radio"></span>
+        </button>
+      </div>
+      <div class="field">
+        <label><span class="req">*</span> Họ tên</label>
+        <input type="text" maxlength="40" placeholder="Nhập họ tên" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>Lời nhắn</label>
+        <textarea maxlength="300" placeholder="Gửi đến cô dâu chú rể"></textarea>
+      </div>
+      <div class="modal-submit"><button type="button" class="submit" disabled>Gửi xác nhận</button></div>
+    </div>
+  </section>
+
+  <section class="modal" id="modalGift" role="dialog" aria-modal="true" aria-label="Hộp quà yêu thương" hidden>
+    <div class="modal-inner">
+      <div class="modal-head">
+        <span></span>
+        <h2>Hộp quà yêu thương</h2>
+        <button type="button" class="modal-close" data-close aria-label="Đóng">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1L11 11M11 1L1 11" stroke="#1D1D1D" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="gift-card">
+        <img class="gift-qr" src="assets/img/bank-qr.jpg" alt="Mã QR chuyển khoản HDBank — Vũ Ngọc Thảo, số tài khoản 0345528686" />
+        <p class="gift-hint">Quét mã bằng app ngân hàng để gửi quà mừng. Cảm ơn bạn rất nhiều!</p>
+        <button type="button" class="gift-copy" data-copy="0345528686">
+          <span>Số tài khoản: <strong>0345528686</strong></span>
+          <span class="gift-copy-label">Sao chép</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="none"></audio>
+
+<script src="assets/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
