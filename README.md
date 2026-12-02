@@ -3,6 +3,9 @@
 Bản clone tĩnh (HTML / CSS / JS thuần, không build step, không dependency) của
 thiệp cưới tại https://ngaychungdoi.com/w/ybs977svbkp7.
 
+**Live:** https://thiep-cuoi-bach-hop-hai-anh.vlkh00volam100.workers.dev
+**Repo:** https://github.com/trunghieu132132/clone
+
 ## Chạy project
 
 Cần chạy qua **HTTP server** (không mở trực tiếp file `index.html`), vì ảnh,
@@ -68,3 +71,11 @@ thường, scale theo bề rộng màn hình — toạ độ/cỡ chữ giữ ng
 
 Layout lấy từ payload canvas công khai của trang (`payload.canvasData.pageData`,
 giải nén LZ-UTF8), sau đó render lại bằng DOM thường thay vì React.
+
+## Deploy
+
+Đang chạy trên Cloudflare Workers (static assets, cấu hình ở `wrangler.jsonc`):
+
+```bash
+npx wrangler deploy
+```
